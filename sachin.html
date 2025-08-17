@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    input {
+      width: 200px;
+      height: 40px;
+      font-size: 18px;
+      text-align: right;
+      margin-bottom: 10px;
+    }
+    button {
+      width: 45px;
+      height: 45px;
+      font-size: 18px;
+      margin: 2px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Calculator</h2>
+  <input type="text" id="screen" disabled>
+
+  <br>
+  <!-- Redesigned Buttons -->
+  <div>
+    <button onclick="emptyScreen()">C</button>
+    <button onclick="addChar('/')">/</button>
+    <button onclick="addChar('*')">*</button>
+    <button onclick="addChar('-')">-</button>
+  </div>
+  <div>
+    <button onclick="addChar('7')">7</button>
+    <button onclick="addChar('8')">8</button>
+    <button onclick="addChar('9')">9</button>
+    <button onclick="addChar('+')">+</button>
+  </div>
+  <div>
+    <button onclick="addChar('4')">4</button>
+    <button onclick="addChar('5')">5</button>
+    <button onclick="addChar('6')">6</button>
+    <button onclick="getAnswer()">=</button>
+  </div>
+  <div>
+    <button onclick="addChar('1')">1</button>
+    <button onclick="addChar('2')">2</button>
+    <button onclick="addChar('3')">3</button>
+    <button onclick="addChar('0')">0</button>
+  </div>
+  <div>
+    <button onclick="addChar('.')">.</button>
+  </div>
+
+  <script>
+    let screen = document.getElementById("screen");
+
+    function addChar(val) {
+      screen.value += String(val);
+    }
+
+    function emptyScreen() {
+      screen.value = "";
+    }
+
+    function getAnswer() {
+      try {
+        screen.value = eval(screen.value);//evaluates the string
+      } catch {
+        screen.value = "Error";
+      }
+    }
+  </script>
+</body>
+</html>
